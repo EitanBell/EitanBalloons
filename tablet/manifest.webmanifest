@@ -1,0 +1,19 @@
+{
+ "name": "איתן בלונים – מצגת",
+ "short_name": "מצגת בלונים",
+ "start_url": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0a0a0a",
+ "theme_color": "#0a0a0a",
+ "lang": "he",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "media/logo.png",
+   "sizes": "600x575",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

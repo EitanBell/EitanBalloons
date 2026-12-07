@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>איתן בלונים – מצגת</title>
+<link rel="icon" href="media/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:'NoaShalev';src:url('fonts/NoaShalev.woff2') format('woff2'),url('https://www.eitan-balloons.co.il/fonts/NoaShalev.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Varela Round';src:url('fonts/varela-round-hebrew-400-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Varela Round';src:url('fonts/varela-round-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Heebo';font-weight:400;src:url('fonts/heebo-hebrew-400-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:700;src:url('fonts/heebo-hebrew-700-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:900;src:url('fonts/heebo-hebrew-900-normal.woff2') format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:400;src:url('fonts/heebo-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Heebo';font-weight:700;src:url('fonts/heebo-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Heebo';font-weight:900;src:url('fonts/heebo-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF}
+
+:root{--y:#f9be2d;--y2:#fed152;--pk:#f84b6c;--sk:#3ca3f7;--or:#ff8533;--gn:#2f881b;--bk:#0a0a0a;--wh:#fff;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bk);color:var(--wh);font-family:'Heebo',sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:none}
+.hd{font-family:'NoaShalev','Varela Round',sans-serif;font-weight:normal}
+.ui{font-family:'Varela Round',sans-serif}
+
+#stage{position:fixed;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;overflow:hidden}
+.slide.on{opacity:1}
+
+/* Photo / video slides */
+.bgblur{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(40px) brightness(.45) saturate(1.3);transform:scale(1.1)}
+.media{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2.5vh 2.5vw}
+.media img,.media video{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.media img{animation:kb var(--dur,7s) ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+/* Persistent overlay */
+#brand{position:fixed;top:2.2vh;right:2vw;z-index:20;display:flex;align-items:center;gap:1vw;transition:opacity .8s}
+#brand img{width:15vh;height:15vh;border-radius:50%;object-fit:cover;border:4px solid var(--y);box-shadow:0 0 22px rgba(249,190,45,.55);background:#000}
+#cat{position:fixed;top:2.6vh;left:2vw;z-index:20;padding:1vh 1.6vw;border-radius:999px;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);border:2px solid var(--y);font-size:2.6vh;opacity:0;transform:translateY(-10px);transition:all .8s}
+#cat.on{opacity:1;transform:none}
+#cta{position:fixed;bottom:2.4vh;left:2vw;z-index:20;display:flex;align-items:center;gap:1.2vw;padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:22px;background:rgba(10,10,10,.68);backdrop-filter:blur(10px);border:2px solid #d6249f;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:opacity .8s}
+#cta .q{width:13vh;height:13vh;background:#fff;border-radius:12px;padding:.6vh}
+#cta .q img{width:100%;height:100%;display:block}
+#cta .t{font-size:2.3vh;line-height:1.35}
+#cta .t b{display:block;font-family:'NoaShalev','Varela Round',sans-serif;font-weight:normal;font-size:3.4vh;color:var(--y)}
+#cta .t span{color:#ddd}
+body.promo #cta,body.promo #cat{opacity:0}
+body.promo #brand{opacity:0}
+
+/* Marketing slides */
+.promo-s{background:radial-gradient(ellipse at 80% 10%,rgba(249,190,45,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(248,75,108,.22),transparent 55%),radial-gradient(ellipse at 50% 50%,#1a1a1a,#050505);display:flex;align-items:center;justify-content:center}
+.pwrap{display:flex;align-items:center;gap:6vw;max-width:88vw;position:relative;z-index:2}
+.ptext{max-width:52vw}
+.plabel{display:inline-block;font-family:'Varela Round',sans-serif;font-size:2.6vh;padding:.8vh 2vw;border-radius:999px;background:var(--y);color:#000;margin-bottom:3vh}
+.plabel.pink{background:var(--pk);color:#fff}.plabel.blue{background:var(--sk);color:#fff}.plabel.green{background:var(--wa);color:#fff}.plabel.orange{background:var(--or);color:#fff}
+.ptitle{font-family:'NoaShalev','Varela Round',sans-serif;font-size:10vh;line-height:1.05;color:var(--y);text-shadow:0 4px 30px rgba(249,190,45,.35);margin-bottom:3vh}
+.psub{font-size:3.6vh;line-height:1.5;color:#eee;font-weight:400}
+.psub strong{color:#fff;font-weight:900}
+.pphone{margin-top:4vh;font-family:'Varela Round',sans-serif;font-size:4vh;color:#fff;display:flex;align-items:center;gap:1vw;direction:ltr;justify-content:flex-end}
+.pphone .dot{width:1.4vh;height:1.4vh;border-radius:50%;background:var(--wa);box-shadow:0 0 12px var(--wa)}
+.qrbox{flex:none;text-align:center}
+.qrbox .qq{width:44vh;height:44vh;background:#fff;border-radius:28px;padding:2vh;border:6px solid var(--y);box-shadow:0 0 0 10px rgba(249,190,45,.18),0 0 60px rgba(249,190,45,.45);animation:breathe 2.6s ease-in-out infinite}
+.qrbox .qq.wa{border-color:var(--wa);box-shadow:0 0 0 10px rgba(37,211,102,.18),0 0 60px rgba(37,211,102,.45)}
+.qrbox .qq.ig{border-color:#d6249f;box-shadow:0 0 0 10px rgba(214,36,159,.18),0 0 60px rgba(214,36,159,.45)}
+.qrbox .qq img{width:100%;height:100%;display:block}
+.qrbox .cap{margin-top:2.4vh;font-family:'Varela Round',sans-serif;font-size:3vh;color:#fff}
+.qrbox .cap i{font-style:normal;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.biglogo{width:34vh;height:34vh;border-radius:50%;object-fit:cover;border:6px solid var(--y);box-shadow:0 0 60px rgba(249,190,45,.5);background:#000;flex:none}
+.stats{display:flex;gap:3vw;margin-top:4vh}
+.stat{text-align:center;padding:2.4vh 2.4vw;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid rgba(249,190,45,.4);min-width:17vw}
+.stat .n{font-family:'NoaShalev','Varela Round',sans-serif;font-size:8vh;color:var(--y);line-height:1;direction:ltr}
+.stat .l{font-family:'Varela Round',sans-serif;font-size:2.6vh;color:#ddd;margin-top:1vh}
+.pthumbs{display:flex;gap:1.4vw;margin-top:4vh}
+.pthumbs img{background:#222;width:15vh;height:15vh;object-fit:cover;border-radius:18px;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.pthumbs img:nth-child(2){transform:rotate(-4deg)}.pthumbs img:nth-child(3){transform:rotate(3deg)}
+.fl{position:absolute;pointer-events:none;z-index:1;animation:rise linear infinite;opacity:.18}
+@keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-130vh) rotate(var(--r))}}
+.promo-s.on .pwrap>*{animation:popin .9s cubic-bezier(.2,1.4,.4,1) both}
+.promo-s.on .pwrap>*:nth-child(2){animation-delay:.25s}
+@keyframes popin{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+
+/* Progress bar */
+#prog{position:fixed;bottom:0;right:0;height:.5vh;background:linear-gradient(90deg,var(--pk),var(--y));z-index:30;width:0}
+
+/* Start screen */
+#start{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1f1a0a,#050505 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;cursor:pointer;text-align:center}
+#start img{width:30vh;height:30vh;border-radius:50%;border:6px solid var(--y);box-shadow:0 0 60px rgba(249,190,45,.5);object-fit:cover;background:#000}
+#start .go{font-family:'Varela Round',sans-serif;font-size:3.6vh;padding:2vh 5vw;border-radius:999px;background:var(--y);color:#000;animation:breathe 2s ease-in-out infinite}
+#start small{color:#999;font-size:2vh;max-width:70vw;line-height:1.6}
+#start.hide{display:none}
+
+/* Portrait fallback: smaller promo layout */
+@media (orientation:portrait){
+  .pwrap{flex-direction:column;gap:4vh;text-align:center}
+  .ptext{max-width:90vw}
+  .ptitle{font-size:6vh}.psub{font-size:2.6vh}
+  .qrbox .qq{width:30vh;height:30vh}
+  .biglogo{width:22vh;height:22vh}
+  .stats{flex-wrap:wrap;justify-content:center}
+  .pphone{justify-content:center}
+  #cta .q{width:9vh;height:9vh}
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="brand"><img src="media/logo.png" alt="איתן בלונים"></div>
+<div id="cat" class="ui"></div>
+<div id="cta">
+  <div class="q"><img src="media/qr_ig.svg" alt="QR לאינסטגרם"></div>
+  <div class="t"><b>אהבתם?</b><span>עקבו אחריי באינסטגרם<br><bdi dir="ltr">@eitan_balloons</bdi> 📸</span></div>
+</div>
+<div id="prog"></div>
+
+<div id="start">
+  <img src="media/logo.png" alt="איתן בלונים">
+  <div class="go">▶ לחצו להפעלת המצגת</div>
+  <small>המצגת תעבור למסך מלא ותרוץ בלולאה. ליציאה ממסך מלא: החלקה מלמעלה.<br>נגיעה בצד ימין / שמאל של המסך = קדימה / אחורה.</small>
+</div>
+
+<script>
+/* =========================================================
+   ⚙️ הגדרות – כאן משנים הכול בקלות
+   ========================================================= */
+const CONFIG = {
+  photoSeconds: 7,          // כמה שניות כל תמונה
+  promoSeconds: 11,         // כמה שניות כל שקף שיווקי
+  maxVideoSeconds: 30,      // סרטון ארוך מזה ייחתך
+  itemsBetweenPromos: 5,    // כמה יצירות בין שקף שיווקי לשקף הבא
+  phone: '054-9326454',
+};
+
+/* קטגוריות: כמה תמונות בכל אחת + אילו סרטונים שייכים אליה */
+const CATS = {
+  events:   {title:'✨ עיצובי אירועים', count:41, videos:['v09','v10'],
+             label:'עיצובי אירועים', color:'',
+             head:'האירוע הבא שלכם<br>יכול להיראות ככה',
+             text:'קשתות, עמודים, קירות ומסגרות בלונים –<br><strong>עיצוב מותאם אישית</strong> לכל אירוע.'},
+  delivery: {title:'🎈 משלוחי בלונים', count:26, videos:[],
+             label:'משלוחי בלונים', color:'pink',
+             head:'מפתיעים מישהו<br>שאתם אוהבים?',
+             text:'משלוח בלונים עד הדלת – ליום הולדת, לידה,<br>יום נישואין או <strong>סתם כי בא לכם</strong>.'},
+  art:      {title:'🎨 פסלי בלונים', count:50, videos:['v01','v03','v04','v05','v07','v08'],
+             label:'פסלי בלונים', color:'blue',
+             head:'כל דמות שתבחרו<br>– מבלונים',
+             text:'פסלים בהזמנה אישית לאירועים, לחנויות ולחגיגות.<br><strong>תביאו רעיון – אני אביא את הבלונים.</strong>'},
+  frames:   {title:'📸 מסגרות צילום', count:27, videos:[],
+             label:'מסגרות ועמדות צילום', color:'orange',
+             head:'עמדת צילום<br>שכולם ירצו להצטלם בה',
+             text:'מסגרות בלונים מעוצבות בצבעים ובשם שלכם –<br>התמונות של האירוע <strong>יהיו מושלמות</strong>.'},
+  shows:    {title:'🎭 הפעלות ומופעים', count:15, videos:[],
+             label:'הפעלות ומופעים', color:'green',
+             head:'הפעלת בלונים<br>שהילדים לא ישכחו',
+             text:'ימי הולדת, גנים, בתי ספר ואירועי חברה –<br><strong>כל ילד יוצא עם יצירה ביד</strong>.'},
+  hats:     {title:'🎩 קרנבל כובעים', count:13, videos:['v02','v06'],
+             label:'קרנבל כובעים', color:'pink',
+             head:'קרנבל כובעים<br>שמרים כל מסיבה',
+             text:'כל אורח מקבל כובע בלונים מטורף –<br><strong>בר מצווה, בת מצווה, חתונה ואירועי חברה</strong>.'},
+};
+
+/* שקפים שיווקיים כלליים – מסתובבים לפי הסדר.
+   wa = וואטסאפ | ig = אינסטגרם | stats = ניסיון | site = אתר */
+const GENERAL_PROMOS = ['wa','stats','wa','ig','wa','site'];
+
+/* =========================================================
+   מכאן והלאה – הקוד עצמו (אין צורך לגעת)
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), catEl = $('#cat'), prog = $('#prog');
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pad = n => String(n).padStart(2,'0');
+
+function buildPlaylist(){
+  const pools = {};
+  for (const [k,c] of Object.entries(CATS)){
+    const items = [];
+    for (let i=1;i<=c.count;i++) items.push({type:'img', src:`media/${k}_${pad(i)}.jpg`, cat:k});
+    c.videos.forEach(v => items.push({type:'vid', src:`media/${v}.mp4`, cat:k}));
+    pools[k] = shuffle(items);
+  }
+  const order = shuffle(Object.keys(CATS));
+  const list = []; let g = 0, alt = false, left = true;
+  while (left){
+    left = false;
+    for (const k of order){
+      const chunk = pools[k].splice(0, CONFIG.itemsBetweenPromos);
+      if (!chunk.length) continue;
+      left = true;
+      list.push(...chunk);
+      list.push(alt ? {type:'promo', kind:GENERAL_PROMOS[g++ % GENERAL_PROMOS.length]}
+                    : {type:'promo', kind:'service', cat:k});
+      alt = !alt;
+    }
+  }
+  return list;
+}
+
+function floaters(n=12){
+  let h='';
+  for (let i=0;i<n;i++){
+    const s=(3+Math.random()*5).toFixed(1), d=(14+Math.random()*14).toFixed(1), del=(-Math.random()*20).toFixed(1);
+    h+=`<div class="fl" style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;font-size:${s}vh;animation-duration:${d}s;animation-delay:${del}s;--r:${(-40+Math.random()*80)|0}deg">🎈</div>`;
+  }
+  return h;
+}
+function sampleThumbs(cat,n=3){
+  const c = CATS[cat]; const idx = shuffle([...Array(c.count).keys()]).slice(0,n);
+  return idx.map(i=>`<img src="media/${cat}_${pad(i+1)}.jpg" alt="">`).join('');
+}
+const waQR = cap => `<div class="qrbox"><div class="qq wa"><img src="media/qr_wa.svg" alt="QR וואטסאפ"></div><div class="cap"><i>📱</i> ${cap}</div></div>`;
+const phoneLine = `<div class="pphone"><span class="dot"></span>${CONFIG.phone}</div>`;
+
+function promoHTML(p){
+  if (p.kind==='service'){
+    const c = CATS[p.cat];
+    return `<div class="pwrap"><div class="ptext">
+      <span class="plabel ${c.color}">${c.label}</span>
+      <h2 class="ptitle">${c.head}</h2>
+      <p class="psub">${c.text}</p>
+      <div class="pthumbs">${sampleThumbs(p.cat)}</div>
+    </div>${waQR('סרקו לפרטים בוואטסאפ')}</div>`;
+  }
+  if (p.kind==='wa') return `<div class="pwrap"><div class="ptext">
+      <span class="plabel green">מחכים בתור? 😉</span>
+      <h2 class="ptitle">רוצים כזה<br>באירוע שלכם?</h2>
+      <p class="psub">סרקו את הקוד – תיפתח הודעת וואטסאפ מוכנה.<br><strong>שולחים, ואני חוזר אליכם עם הצעה.</strong></p>
+      ${phoneLine}
+    </div>${waQR('סרקו עכשיו עם המצלמה')}</div>`;
+  if (p.kind==='ig') return `<div class="pwrap"><div class="ptext">
+      <span class="plabel pink">אינסטגרם</span>
+      <h2 class="ptitle">עקבו אחריי<br><bdi dir="ltr">@eitan_balloons</bdi></h2>
+      <p class="psub">יצירות חדשות, מאחורי הקלעים ורעיונות לאירועים.<br><strong>צלמתם יצירה היום? תייגו אותי!</strong></p>
+    </div><div class="qrbox"><div class="qq ig"><img src="media/qr_ig.svg" alt="QR אינסטגרם"></div><div class="cap"><i>📸</i> סרקו ועקבו</div></div></div>`;
+  if (p.kind==='stats') return `<div class="pwrap"><img class="biglogo" src="media/logo.png" alt="איתן בלונים"><div class="ptext">
+      <span class="plabel">איתן בלונים – אומנות מכל הלב</span>
+      <h2 class="ptitle">בלונים זה<br>לא רק בלונים</h2>
+      <div class="stats">
+        <div class="stat"><div class="n">2014</div><div class="l">יוצר מאז</div></div>
+        <div class="stat"><div class="n">500+</div><div class="l">אירועים</div></div>
+        <div class="stat"><div class="n">❤️</div><div class="l">נתניה והסביבה</div></div>
+      </div>
+    </div></div>`;
+  if (p.kind==='site') return `<div class="pwrap"><div class="ptext">
+      <span class="plabel blue">כל השירותים במקום אחד</span>
+      <h2 class="ptitle">משלוחים · הפעלות<br>עיצובים · כובעים</h2>
+      <p class="psub">גלריה מלאה, המלצות של לקוחות ופרטים על כל שירות –<br><strong>eitan-balloons.co.il</strong></p>
+      ${phoneLine}
+    </div><div class="qrbox"><div class="qq"><img src="media/qr_site.svg" alt="QR לאתר"></div><div class="cap"><i>🌐</i> סרקו לאתר</div></div></div>`;
+  return '';
+}
+
+let list = [], pos = -1, timer = null, cur = null, lastCat = null, catTimer = null;
+
+function setProgress(sec){
+  prog.style.transition='none'; prog.style.width='0';
+  void prog.offsetWidth;
+  prog.style.transition=`width ${sec}s linear`; prog.style.width='100%';
+}
+function showCat(k){
+  if (k===lastCat) return; lastCat = k;
+  catEl.textContent = CATS[k].title; catEl.classList.add('on');
+  clearTimeout(catTimer); catTimer = setTimeout(()=>catEl.classList.remove('on'), 5000);
+}
+function preload(i){
+  const it = list[i % list.length]; if (!it) return;
+  if (it.type==='img'){ const im=new Image(); im.src=it.src; }
+}
+
+function show(i){
+  clearTimeout(timer);
+  if (i >= list.length){ list = buildPlaylist(); i = 0; }
+  if (i < 0) i = list.length-1;
+  pos = i;
+  const it = list[i];
+  const el = document.createElement('div'); el.className='slide';
+  let dur = CONFIG.photoSeconds;
+
+  if (it.type==='promo'){
+    document.body.classList.add('promo');
+    el.classList.add('promo-s');
+    el.innerHTML = floaters() + promoHTML(it);
+    dur = CONFIG.promoSeconds;
+  } else {
+    document.body.classList.remove('promo');
+    showCat(it.cat);
+    if (it.type==='img'){
+      el.innerHTML = `<div class="bgblur" style="background-image:url('${it.src}')"></div><div class="media" style="--dur:${dur+2}s"><img src="${it.src}" alt="${CATS[it.cat].label}"></div>`;
+    } else {
+      el.innerHTML = `<div class="media"><video src="${it.src}" muted playsinline autoplay preload="auto"></video></div>`;
+      const v = el.querySelector('video');
+      v.addEventListener('loadedmetadata', ()=>{
+        const d = Math.min(v.duration || CONFIG.photoSeconds, CONFIG.maxVideoSeconds);
+        setProgress(d); clearTimeout(timer); timer = setTimeout(next, d*1000);
+      });
+      v.addEventListener('ended', next);
+      v.addEventListener('error', ()=>{ clearTimeout(timer); timer=setTimeout(next, 500); });
+      dur = CONFIG.maxVideoSeconds; // fallback until metadata arrives
+    }
+  }
+
+  stage.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  const old = cur; cur = el;
+  if (old){ old.classList.remove('on'); setTimeout(()=>{ old.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();}); old.remove(); }, 1400); }
+
+  if (it.type!=='vid'){ setProgress(dur); timer = setTimeout(next, dur*1000); }
+  preload(i+1); preload(i+2);
+}
+const next = () => show(pos+1);
+const prev = () => show(pos-1);
+
+/* Keep the screen awake */
+let wakeLock = null;
+async function keepAwake(){
+  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') keepAwake(); });
+
+function start(){
+  $('#start').classList.add('hide');
+  const de = document.documentElement;
+  (de.requestFullscreen||de.webkitRequestFullscreen||function(){}).call(de).catch?.(()=>{});
+  keepAwake();
+  list = buildPlaylist();
+  show(0);
+}
+$('#start').addEventListener('click', start, {once:true});
+
+/* Tap right/left third to skip (RTL: right = forward) */
+stage.addEventListener('click', e=>{
+  const x = e.clientX / innerWidth;
+  if (x > .7) next(); else if (x < .3) prev();
+});
+document.addEventListener('keydown', e=>{
+  if (e.key==='ArrowLeft') next(); if (e.key==='ArrowRight') prev();
+  if (e.key===' ' && !$('#start').classList.contains('hide')) start();
+});
+
+/* Offline support when served from a website */
+if ('serviceWorker' in navigator && location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
