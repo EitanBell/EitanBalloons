@@ -558,7 +558,7 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
     <h2 class="title split" id="b-title">ארבעה בונוסים, בלי תוספת</h2>
     <div class="bgrid" style="text-align:start">
       <article class="bcard rev" style="--c:var(--y)"><span class="gift">בונוס 1</span><span class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>"מרעיון לבלון"</h3><p>כלי AI שהופך תמונה של כל דבר להדמיה מבלונים. נקודת פתיחה מעולה לתכנון יצירה חדשה.</p></article>
-      <article class="bcard rev" style="--c:#25D366"><span class="gift">בונוס 2</span><span class="ic"><i class="fa-brands fa-whatsapp"></i></span><h3>קבוצה עם איתן</h3><p>קבוצת וואטסאפ סגורה לתלמידים: שאלות, טיפים, שיתוף יצירות ומבצעים.</p></article>
+      <article class="bcard rev" style="--c:#1877F2"><span class="gift">בונוס 2</span><span class="ic"><i class="fa-brands fa-facebook-f"></i></span><h3>קהילה עם איתן</h3><p>קבוצת פייסבוק סגורה לתלמידי הקורס: שאלות, טיפים, שיתוף יצירות ומבצעים. אני עונה לכל שאלה תוך 48 שעות.</p></article>
       <article class="bcard rev" style="--c:var(--sk)"><span class="gift">בונוס 3</span><span class="ic"><i class="fa-solid fa-list-check"></i></span><h3>צ'קליסט ציוד</h3><p>מה לקנות, כמה ואיפה, ברשימה מוכנה להדפסה. בלי לנחש ובלי לבזבז.</p></article>
       <article class="bcard rev" style="--c:var(--pk)"><span class="gift">בונוס 4</span><span class="ic"><i class="fa-solid fa-award"></i></span><h3>תעודת סיום</h3><p>תעודה דיגיטלית עם השם שלכם, מוכנה לשיתוף ברשתות.</p></article>
     </div>
@@ -709,7 +709,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.clas
 // TODO: כשהקורס עולה – להכניס כאן את הקישור לדף הקורס ברב מסר, וכל כפתורי הרכישה יובילו אליו
 const BUY_URL = '';
 document.querySelectorAll('[data-buy]').forEach(a => { if (BUY_URL) { a.href = BUY_URL; a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', e => e.preventDefault()); });
-const WORDS = ['ממתחיל ליוצר','17 שיעורים','בקצב שלכם','מכל מכשיר','מאפס ועד יצירה','קבוצה עם איתן','בקרוב'];
+const WORDS = ['ממתחיל ליוצר','17 שיעורים','בקצב שלכם','מכל מכשיר','מאפס ועד יצירה','קהילה עם איתן','בקרוב'];
 $('ribbon').innerHTML = [...WORDS, ...WORDS, ...WORDS].map(w => `<span>${w}</span>`).join('');
 { const f = $('waitForm'), note = $('formNote'), v = id => $(id).value.trim();
   f.addEventListener('submit', e => {
