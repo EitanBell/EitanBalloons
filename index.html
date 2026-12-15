@@ -265,7 +265,8 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .grid button{padding:0;border:0;background:#1a1a1a;border-radius:20px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
 .grid button:hover img{transform:scale(1.06)}
-@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1rem}.grid button{border-radius:14px}.grid button:nth-child(9){display:none}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1rem}.grid button{border-radius:14px}.grid button:nth-child(9){display:block}}
+.gal-sub{font:clamp(1.1rem,1.8vw,1.4rem) var(--ui);color:var(--y);margin:.4rem 0 0;opacity:.9}
 .more{text-align:center;margin-top:3rem;position:relative;z-index:2}
 #lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:94vh;overflow:visible}
 #lightbox::backdrop{background:rgba(10,10,10,.9);backdrop-filter:blur(6px)}
@@ -280,6 +281,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
   <div class="wrap head">
     <span class="eyebrow" style="--c:var(--or)"><i></i>גלריה</span>
     <h2 class="title split" id="gal-title">מהאירועים האחרונים</h2>
+    <p class="gal-sub">ובשביל הכיף..</p>
   </div>
   <div class="grid" id="grid"></div>
   <div class="more"><a class="btn btn-y" href="https://www.eitan-balloons.co.il/gallery"><i class="fa-regular fa-images"></i> לגלריה המלאה</a></div>
@@ -502,12 +504,12 @@ const WORDS = ['עיצובי אירועים','קרנבל כובעים','הפעל
 $('ribbon').innerHTML = [...WORDS, ...WORDS, ...WORDS].map(w => `<span>${w}</span>`).join('');
 
 const SERVICES = [
-  ['עיצובי אירועים','svc-events','--pk','big','קשתות, עמודים ופינות צילום','https://www.eitan-balloons.co.il/events','קשת פרחי בלונים בכניסה לבית ספר'],
+  ['עיצובי אירועים','svc-events','--pk','big','קשתות, עמודים ופינות צילום','https://www.eitan-balloons.co.il/events','קשת בלונים כחול-לבן-זהב ועגלת בלונים לברית'],
   ['קרנבל כובעים','svc-hats','--y','','','https://www.eitan-balloons.co.il/hats','רחבת ריקודים מלאה בכובעי בלונים זוהרים'],
-  ['משלוחים','svc-delivery','--sk','','','https://www.eitan-balloons.co.il/delivery','פסל בלונים של חד-קרן'],
-  ['הפעלות ומופעים','g06','--or','wide','לילדים ולמבוגרים','https://www.eitan-balloons.co.il/shows','אורח עם כובע בלונים מסולסל'],
-  ['סדנאות בלונים','g08','--bd','wide','לקבוצות וצוותים','#contact','מסגרת בלונים עם חסידה'],
-  ['קורסים דיגיטליים','svc-courses','--gn','wide','בקרוב','https://www.eitan-balloons.co.il/courses','פסל בלונים של זאוס']
+  ['משלוחים','svc-delivery','--sk','','','https://www.eitan-balloons.co.il/delivery','פסל בלונים של קפטן אמריקה עם זר בלונים'],
+  ['הפעלות ומופעים','svc-shows','--or','wide','לילדים ולמבוגרים','https://www.eitan-balloons.co.il/shows','ילדים והורים עם פסלי בלונים ענקיים בסוף הפעלה'],
+  ['סדנאות בלונים','svc-workshops','--bd','wide','לקבוצות וצוותים','#contact','סדנת בלונים לילדים בקניון'],
+  ['קורסים דיגיטליים','svc-courses','--gn','wide','בקרוב','https://www.eitan-balloons.co.il/courses','ידיים בכפפות לבנות מפסלות פרחי בלונים']
 ];
 $('bento').innerHTML = SERVICES.map(([t,img,c,size,tag,href,alt]) =>
   `<a class="card ${size}" href="${href}" style="--c:var(${c})"><img class="par" src="img/${img}.webp" alt="${alt}" loading="lazy" decoding="async">${tag ? `<span class="tag">${tag}</span>` : ''}<span class="lbl"><h3>${t}</h3><span class="go" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span></span></a>`).join('');
@@ -516,10 +518,12 @@ const GALLERY = [
   ['g01','קשת בלונים בצבעי הקשת לאירוע בית ספר'],['g02','מרכז שולחן עם בלוני בועה שקופים'],['g03','קשת אורגנית בוורוד, סגול וזהב'],
   ['g04','עמוד בלונים לבר מצווה עם כתר'],['g05','בלוני בועה מוארים באולם'],['g06','כובע בלונים מסולסל בצבעי הקשת'],
   ['g07','מתנת בלונים עם דמויות'],['g08','מסגרת צילום עם חסידה לבייבי שאוור'],['g09','עמודי בלונים עם דמות לבר מצווה'],
-  ['g10','עמודי מספרים באולם אירועים'],['g11','קשת בלונים כחול-לבן ליום הולדת'],['g12','זר בלונים ליום הולדת 40']
+  ['f01','עכביש בלונים על קורי עכביש בגינה'],['f02','מפלצת שיח עם ידיים ורגליים מבלונים'],['f03','עיט בלונים צולל על ארנב'],
+  ['f04','תינוק מבלונים עם מוצץ ובועה'],['f05','שודד בלונים מתחבא מילדים עם רובי צעצוע'],['f06','נמלה מבלונים סוחבת עלה על עץ בשקיעה'],
+  ['f07','גביע זהב מבלונים'],['f08','ריק ומורטי מבלונים'],['f09','איש שלג מבלונים בשלג עם ילדים']
 ];
 const grid = $('grid');
-grid.innerHTML = GALLERY.slice(0, 9).map(([f,a],i) => `<button data-i="${i}" aria-label="הגדלה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('');
+grid.innerHTML = GALLERY.map(([f,a],i) => `<button data-i="${i}" aria-label="הגדלה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`).join('');
 
 const lb = $('lightbox'), lbImg = $('lbImg'); let cur = 0, last;
 const show = i => { cur = (i + GALLERY.length) % GALLERY.length; lbImg.src = `img/${GALLERY[cur][0]}.webp`; lbImg.alt = GALLERY[cur][1]; };
