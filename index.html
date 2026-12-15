@@ -297,6 +297,23 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .tst::before,.tst::after{content:'';position:absolute;border-radius:50%;background:rgba(248,75,108,.05)}
 .tst::before{width:420px;height:420px;top:-160px;right:-120px}
 .tst::after{width:260px;height:260px;bottom:-110px;left:6%}
+.clients{margin-top:clamp(4rem,8vw,6rem)}
+.cl-label{font:1rem var(--ui);letter-spacing:.06em;color:var(--mut);margin-bottom:1.2rem}
+.cl-view{direction:ltr;overflow:hidden;padding:1.2rem 0 3.2rem;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.cl-track{display:flex;gap:clamp(1.4rem,3vw,2.6rem);width:max-content;list-style:none;margin:0;padding:0;animation:clRun 55s linear infinite}
+.cl-view:hover .cl-track{animation-play-state:paused}
+.cl-track li{position:relative;flex:none;animation:clBob 4s ease-in-out infinite;animation-delay:var(--d)}
+.cl-track li::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:34px;margin-top:9px;background:linear-gradient(var(--c),transparent);transform:translateX(-50%) rotate(4deg);transform-origin:top;opacity:.6}
+.cb{position:relative;display:grid;place-items:center;width:clamp(96px,10vw,124px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c),0 14px 30px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cb::after{content:'';position:absolute;left:50%;top:100%;width:12px;height:10px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateX(-50%);margin-top:1px}
+.cb img{width:68%;height:68%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .35s,opacity .35s}
+.cl-track li:hover .cb{transform:scale(1.1) rotate(-3deg)}
+.cl-track li:hover img{filter:none;opacity:1}
+@media (hover:none){.cb img{filter:none;opacity:1}}
+@keyframes clRun{to{transform:translateX(-50%)}}
+@keyframes clBob{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.cl-view{-webkit-mask:none;mask:none}.cl-track{width:auto;flex-wrap:wrap;justify-content:center}.cl-track li[aria-hidden]{display:none}}
+html.a-noanim .cl-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}html.a-noanim .cl-track li{animation:none}html.a-noanim .cl-track li[aria-hidden]{display:none}html.a-noanim .cl-view{-webkit-mask:none;mask:none}
 .quote-mark{font:9rem/0.6 var(--h);color:var(--pk);display:block;height:4rem;margin-top:3rem}
 .q-stage{position:relative;max-width:820px;margin:0 auto;min-height:13rem;display:grid}
 .q{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility .7s}
@@ -316,6 +333,40 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
     <span class="quote-mark" aria-hidden="true">״</span>
     <div class="q-stage" id="qStage" aria-live="polite"></div>
     <div class="q-dots" id="qDots" role="group" aria-label="בחירת המלצה"></div>
+
+    <div class="clients" id="clients">
+      <p class="cl-label">מלקוחותינו</p>
+      <div class="cl-view">
+        <ul class="cl-track">
+        <li style="--c:var(--y);--d:0.0s"><span class="cb"><img src="https://i.imgur.com/5GinHmd.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--pk);--d:3.3s"><span class="cb"><img src="https://i.imgur.com/81PRvHF.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--sk);--d:2.6s"><span class="cb"><img src="https://i.imgur.com/PL4dAx1.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--or);--d:1.9s"><span class="cb"><img src="https://i.imgur.com/eSYYpIw.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--gn);--d:1.2s"><span class="cb"><img src="https://i.imgur.com/yiVXq1z.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--y);--d:0.5s"><span class="cb"><img src="https://i.imgur.com/DssmgAw.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--pk);--d:3.8s"><span class="cb"><img src="https://i.imgur.com/mxJNSC6.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--sk);--d:3.1s"><span class="cb"><img src="https://i.imgur.com/YUZv5mS.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--or);--d:2.4s"><span class="cb"><img src="https://i.imgur.com/mD4dfBW.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--gn);--d:1.7s"><span class="cb"><img src="https://i.imgur.com/9Nf3fXd.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--y);--d:1.0s"><span class="cb"><img src="https://i.imgur.com/2QBHOxR.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--pk);--d:0.3s"><span class="cb"><img src="https://i.imgur.com/1sid8YG.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li style="--c:var(--sk);--d:3.6s"><span class="cb"><img src="https://i.imgur.com/cVdnxqr.png" alt="לוגו לקוח" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--y);--d:0.0s"><span class="cb"><img src="https://i.imgur.com/5GinHmd.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--pk);--d:3.3s"><span class="cb"><img src="https://i.imgur.com/81PRvHF.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--sk);--d:2.6s"><span class="cb"><img src="https://i.imgur.com/PL4dAx1.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--or);--d:1.9s"><span class="cb"><img src="https://i.imgur.com/eSYYpIw.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--gn);--d:1.2s"><span class="cb"><img src="https://i.imgur.com/yiVXq1z.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--y);--d:0.5s"><span class="cb"><img src="https://i.imgur.com/DssmgAw.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--pk);--d:3.8s"><span class="cb"><img src="https://i.imgur.com/mxJNSC6.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--sk);--d:3.1s"><span class="cb"><img src="https://i.imgur.com/YUZv5mS.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--or);--d:2.4s"><span class="cb"><img src="https://i.imgur.com/mD4dfBW.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--gn);--d:1.7s"><span class="cb"><img src="https://i.imgur.com/9Nf3fXd.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--y);--d:1.0s"><span class="cb"><img src="https://i.imgur.com/2QBHOxR.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--pk);--d:0.3s"><span class="cb"><img src="https://i.imgur.com/1sid8YG.png" alt="" loading="lazy" decoding="async"></span></li>
+        <li aria-hidden="true" style="--c:var(--sk);--d:3.6s"><span class="cb"><img src="https://i.imgur.com/cVdnxqr.png" alt="" loading="lazy" decoding="async"></span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
