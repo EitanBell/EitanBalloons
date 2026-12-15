@@ -80,6 +80,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 #nav.hide .nav-in{translate:0 -130%}
 .nav-logo{height:54px;width:54px;border-radius:50%;box-shadow:0 0 0 3px var(--y)}
 .nav-links{display:flex;gap:.2rem;list-style:none;margin:0 auto 0 0;padding:0;font-family:var(--ui)}
+@media (min-width:1001px){.nav-in{position:relative}.nav-links{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0}.nav-in>.icon-btn.ib-y{margin-inline-start:auto}}
 .nav-links>li{position:relative}
 .nav-links a{display:block;padding:.6rem .9rem;text-decoration:none;border-radius:999px;font-size:.98rem;transition:background .25s}
 .nav-links>li>a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
@@ -306,10 +307,8 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .cl-track li::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:34px;margin-top:9px;background:linear-gradient(var(--c),transparent);transform:translateX(-50%) rotate(4deg);transform-origin:top;opacity:.6}
 .cb{position:relative;display:grid;place-items:center;width:clamp(96px,10vw,124px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c),0 14px 30px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .cb::after{content:'';position:absolute;left:50%;top:100%;width:12px;height:10px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateX(-50%);margin-top:1px}
-.cb img{width:68%;height:68%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .35s,opacity .35s}
+.cb img{width:68%;height:68%;object-fit:contain}
 .cl-track li:hover .cb{transform:scale(1.1) rotate(-3deg)}
-.cl-track li:hover img{filter:none;opacity:1}
-@media (hover:none){.cb img{filter:none;opacity:1}}
 @keyframes clRun{to{transform:translateX(-50%)}}
 @keyframes clBob{50%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.cl-view{-webkit-mask:none;mask:none}.cl-track{width:auto;flex-wrap:wrap;justify-content:center}.cl-track li[aria-hidden]{display:none}}
