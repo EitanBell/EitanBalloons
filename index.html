@@ -315,25 +315,23 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 @keyframes clBob{50%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.cl-view{-webkit-mask:none;mask:none}.cl-track{width:auto;flex-wrap:wrap;justify-content:center}.cl-track li[aria-hidden]{display:none}}
 html.a-noanim .cl-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}html.a-noanim .cl-track li{animation:none}html.a-noanim .cl-track li[aria-hidden]{display:none}html.a-noanim .cl-view{-webkit-mask:none;mask:none}
-.quote-mark{font:9rem/0.6 var(--h);color:var(--pk);display:block;height:4rem;margin-top:3rem}
-.q-stage{position:relative;max-width:820px;margin:0 auto;min-height:13rem;display:grid}
-.q{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility .7s}
-.q.on{opacity:1;visibility:visible;transform:none}
-.q blockquote{margin:0 0 1.4rem;font:clamp(1.6rem,3.4vw,2.6rem)/1.25 var(--h)}
-.q figcaption{font:1.05rem var(--ui);color:var(--mut)}
-.q-dots{display:flex;justify-content:center;gap:.6rem;margin-top:2rem}
-.q-dots button{width:12px;height:12px;padding:0;border-radius:999px;border:0;background:rgba(248,75,108,.28);cursor:pointer;transition:width .4s var(--ease),background .3s}
-.q-dots button[aria-current="true"]{width:36px;background:var(--pk)}
-.q-dots button::before{content:'';display:block;margin:-15px;height:44px}
+.qwall{list-style:none;margin:3.5rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem);max-width:1120px;text-align:start;align-items:start}
+.qc{position:relative;background:#fff;border-radius:var(--r);padding:2.6rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
+.qc:nth-child(3n+2){margin-top:2.4rem}
+.qc:hover{rotate:0deg;translate:0 -6px;box-shadow:0 26px 50px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04)}
+.qc::before{content:'״';position:absolute;top:-22px;inset-inline-start:1.6rem;width:48px;aspect-ratio:.84;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc blockquote{margin:0 0 1.2rem;font:clamp(1.08rem,1.4vw,1.2rem)/1.65 'Heebo',sans-serif;color:var(--ink)}
+.qc figcaption{font:.98rem var(--ui);color:var(--mut)}
+.qc figcaption b{color:var(--ink);font-weight:400}
+@media (max-width:900px){.qwall{grid-template-columns:repeat(2,minmax(0,1fr))}.qc:nth-child(3n+2){margin-top:0}.qc:nth-child(2n){margin-top:2rem}}
+@media (max-width:640px){.qwall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin-inline:-1.5rem;padding:2rem 1.5rem 1.5rem;scrollbar-width:none}.qwall::-webkit-scrollbar{display:none}.qc{flex:0 0 78%;scroll-snap-align:center;margin-top:0!important}}
 </style>
 <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="color:var(--bk);transform:scaleY(-1);margin-top:-1px;display:block"><path fill="currentColor" d="M0 70C240 10 480 10 720 50S1200 110 1440 40V110H0Z"/></svg>
 <section class="sec tst" id="testimonials" aria-labelledby="tst-title">
   <div class="wrap">
     <span class="eyebrow" style="--c:var(--pk)"><i></i>המלצות</span>
     <h2 class="title split" id="tst-title">לקוחות מספרים</h2>
-    <span class="quote-mark" aria-hidden="true">״</span>
-    <div class="q-stage" id="qStage" aria-live="polite"></div>
-    <div class="q-dots" id="qDots" role="group" aria-label="בחירת המלצה"></div>
+    <ul class="qwall" id="qWall"></ul>
 
     <div class="clients" id="clients">
       <p class="cl-label">מלקוחותינו</p>
@@ -556,15 +554,8 @@ const TESTIMONIALS = [
   ['איילה ר.','אירוע משפחתי','אתה באמת נותן את כל הלב שלך וזה פשוט מתבטא בבלונים'],
   ['לקוחה מרוצה','מסיבה','המסגרת בלונים הייתה השוס של המסיבה שלי, אז שוב תודה :)']
 ];
-$('qStage').innerHTML = TESTIMONIALS.map(([n,e,q],i) => `<figure class="q${i ? '' : ' on'}"><blockquote>${q}</blockquote><figcaption>${n} · ${e}</figcaption></figure>`).join('');
-$('qDots').innerHTML = TESTIMONIALS.map((t,i) => `<button aria-label="המלצה ${i+1}: ${t[0]}" aria-current="${!i}"></button>`).join('');
-const qs = [...document.querySelectorAll('.q')], dots = [...document.querySelectorAll('#qDots button')]; let qi = 0, qTimer;
-const goQ = i => { qs[qi].classList.remove('on'); dots[qi].setAttribute('aria-current', false); qi = (i + qs.length) % qs.length; qs[qi].classList.add('on'); dots[qi].setAttribute('aria-current', true); };
-const autoQ = () => { clearInterval(qTimer); if (!calm) qTimer = setInterval(() => goQ(qi + 1), 5500); };
-dots.forEach((d, i) => d.onclick = () => { goQ(i); autoQ(); });
-$('testimonials').addEventListener('mouseenter', () => clearInterval(qTimer));
-$('testimonials').addEventListener('mouseleave', autoQ);
-autoQ();
+const QC = ['--pk','--sk','--or','--gn','--y','--bd'], QR = [-1.2, .8, -.6, 1, -.9, .7];
+$('qWall').innerHTML = TESTIMONIALS.map(([n,e,q],i) => `<li class="qc" style="--c:var(${QC[i]});--r:${QR[i]}deg"><figure style="margin:0"><blockquote>${q}</blockquote><figcaption><b>${n}</b> · ${e}</figcaption></figure></li>`).join('');
 
 { const d = new Date(); $('fDate').min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 $('leadForm').addEventListener('submit', e => {
@@ -730,7 +721,7 @@ gsap.fromTo('.about-pic img', {yPercent: -8}, {yPercent: 0, ease: 'none', scroll
 gsap.from('.trio li', {y: 260, opacity: 0, duration: 1.6, stagger: .18, ease: 'back.out(1.3)', scrollTrigger: {trigger: '.trio', start: 'top 92%'}});
 
 // testimonials + contact entrances
-gsap.from('.quote-mark', {scale: 0, rotate: -40, duration: 1.2, ease: 'elastic.out(1,.5)', scrollTrigger: {trigger: '.tst', start: 'top 75%'}});
+gsap.from('.qc', {y: 90, opacity: 0, duration: 1, stagger: .1, ease: 'back.out(1.4)', scrollTrigger: {trigger: '.qwall', start: 'top 85%'}});
 
 addEventListener('load', () => ScrollTrigger.refresh());
 });
