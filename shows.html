@@ -289,8 +289,9 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 <style>
 .about{background:var(--wh);position:relative;padding-top:0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem);align-items:center}
-.about-pic{position:relative;border-radius:40% 60% 50% 50%/50% 45% 55% 50%;overflow:hidden;aspect-ratio:1;box-shadow:0 30px 60px rgba(0,0,0,.12)}
-.about-pic img{width:100%;height:115%;object-fit:cover;object-position:30% 50%}
+.about-pic{position:relative;border-radius:40% 60% 50% 50%/50% 45% 55% 50%;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.about-pic img{position:absolute;inset:0;width:100%;height:106%;object-fit:cover;object-position:50% 0}
+.about-pic .ab-top{clip-path:circle(0% at 46% 40%);will-change:clip-path}
 .about p{font-size:1.3rem;line-height:1.7;color:var(--mut);max-width:36ch;margin:1.2rem 0 0}
 .about-media{position:relative}
 .about .story{margin-top:1.4rem;border-inline-start:3px solid var(--y);padding-inline-start:1.2rem}
@@ -304,7 +305,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .trio span{font:clamp(1.05rem,1.6vw,1.35rem)/1.1 var(--h)}
 .trio li:hover{scale:1.08}
 @keyframes sway{50%{transform:rotate(5deg) translateY(-6px)}}
-@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem;text-align:center}.about p{margin-inline:auto}.about-media{max-width:380px;margin:auto}.trio{justify-content:center}}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem;text-align:center}.about p{margin-inline:auto}.about-media{width:100%;max-width:380px;margin:auto}.trio{justify-content:center}}
 </style>
 <style>
 #gallery{background:var(--bk);color:#fff;position:relative;overflow:hidden}
@@ -422,7 +423,7 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
       <span class="hb" style="--s:14%;--c:var(--or);top:-6%;right:-8%;--d:7s" aria-hidden="true"></span>
       <span class="hb" style="--s:10%;--c:var(--sk);top:30%;left:-12%;--d:8.5s" aria-hidden="true"></span>
       <span class="hb" style="--s:9%;--c:var(--pk);bottom:18%;right:-10%;--d:6.5s" aria-hidden="true"></span>
-      <div class="pic"><img src="img/sh-hero.webp" alt="איתן מחבק דמות בלונים ענקית עם כובע בלונים צבעוני" width="760" height="760" fetchpriority="high"></div>
+      <div class="pic"><img src="img/sh-hero.webp" alt="איתן כורע בין מדורה מבלונים לכבאי מבלונים בגובה אדם" width="760" height="760" fetchpriority="high"></div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="color:var(--wh);margin-top:-1px;position:relative"><path fill="currentColor" d="M0 60C180 110 360 110 540 70S900 0 1080 30 1440 90 1440 90V110H0Z"/></svg>
@@ -438,7 +439,7 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
     </div>
     <ul class="types">
       <li class="type" style="--c:var(--or)"><span class="dot" aria-hidden="true"></span><div class="ph"><img src="img/sh-c1.webp" alt="איתן על הבמה מחזיק עץ דקל מבלונים מול קהל ילדים" loading="lazy" width="900" height="675"></div><h3>מופע בלונים</h3><p>פסלי ענק נבנים מול העיניים, עם סיפור והמון צחוק.</p></li>
-      <li class="type" style="--c:var(--sk);--d:-2s"><span class="dot" aria-hidden="true"></span><div class="ph"><img src="img/sh-c2.webp" alt="ילדים על הבמה משתתפים בהפעלת בלונים" loading="lazy" width="900" height="675"></div><h3>הפעלה לילדים</h3><p>כולם עולים לבמה, משחקים, יוצרים ולא רוצים שייגמר.</p></li>
+      <li class="type" style="--c:var(--sk);--d:-2s"><span class="dot" aria-hidden="true"></span><div class="ph"><img src="img/sh-c2.webp" alt="איתן מפסל בלונים בזמן הפעלה לילדים" loading="lazy" width="900" height="675"></div><h3>הפעלה לילדים</h3><p>כולם עולים לבמה, משחקים, יוצרים ולא רוצים שייגמר.</p></li>
       <li class="type" style="--c:var(--gn);--d:-4s"><span class="dot" aria-hidden="true"></span><div class="ph"><img src="img/sh-c3.webp" alt="עשרות ילדים מפסלים בלונים בסדנה בקניון" loading="lazy" width="900" height="675"></div><h3>סדנת יצירה</h3><p>כל אחד מפסל בלון משלו, ולוקח אותו הביתה.</p></li>
     </ul>
     <p class="also">ולרחבת הריקודים: <a href="https://www.eitan-balloons.co.il/hats">קרנבל כובעים ←</a></p>
@@ -594,7 +595,7 @@ $('ribbon').innerHTML = [...WORDS, ...WORDS, ...WORDS].map(w => `<span>${w}</spa
 const GALLERY = [
   ['sh-g1','איתן על הבמה עם כובע בלונים, ילדים מחזיקים בלונים ענקיים'],['sh-g2','איתן מפסל ג׳ירפה מבלונים ליד ילדה על הבמה'],['sh-g3','איתן עם כובע בלונים בצבעי הקשת'],
   ['sh-g4','איתן מחזיק שורה של דמויות בלונים קטנות'],['sh-g5','איתן ליד שורת כלבלבי בלונים צבעוניים'],['sh-g6','שתי ילדות עם כובעי בלונים וצמידים'],
-  ['sh-g7','איתן עם כובע בלונים בצורת דמות'],['sh-g8','איתן במסגרת לב מבלונים באירוע'],['sh-g9','איתן עם כובע בלונים ודמויות בלונים מצביע למצלמה']
+  ['sh-g7','איתן עם כובע בלונים בצורת דמות'],['sh-g8','איתן במסגרת לב מבלונים באירוע'],['sh-g9','איתן עם כובע בלונים ודמויות בלונים מצביע למצלמה'],['sh-g10','איתן עם כובע בלונים ליד ילד שמחזיק אריה מבלונים']
 ];
 const bl = $('bigBl'), burst = $('burst');
 bl.addEventListener('click', e => {
