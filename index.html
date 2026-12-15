@@ -391,33 +391,46 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
 .lead .btn{justify-content:center}
 .lead small{color:var(--mut);text-align:center}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;text-align:center}.c-links{justify-content:center}}
+.cform{background:#17161b;color:#fff;text-align:center;position:relative;overflow:hidden;padding-bottom:clamp(4rem,8vw,6rem)}
+.cform .ring{position:absolute;border-radius:50%;border:clamp(28px,5vw,60px) solid rgba(255,255,255,.045);pointer-events:none}
+.cform .r1{width:clamp(260px,32vw,420px);aspect-ratio:1;top:-12%;left:-6%}
+.cform .r2{width:clamp(200px,24vw,320px);aspect-ratio:1;bottom:-14%;right:-5%;border-color:rgba(249,190,45,.07)}
+.cform .r3{width:120px;aspect-ratio:1;top:22%;right:12%;border-width:14px;border-color:rgba(248,75,108,.08)}
+.cform .wrap{position:relative;max-width:560px}
+.cform .title{color:#fff;margin:0}
+.squig{width:90px;height:14px;display:block;margin:.9rem auto 1.2rem}
+.cf-sub{font:1.15rem var(--ui);opacity:.75;margin:0 0 2.6rem}
+.cfm{display:grid;gap:1.6rem;text-align:start}
+.cfm label{display:grid;gap:.15rem;font:.9rem var(--ui);color:rgba(255,255,255,.55)}
+.cfm input,.cfm select{width:100%;min-width:0;box-sizing:border-box;font:17px 'Heebo',sans-serif;color:#fff;background:transparent;border:0;border-bottom:2px solid rgba(249,190,45,.45);border-radius:0;padding:.55rem 0;min-height:46px;transition:border-color .3s;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.cfm select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9be2d' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left .2rem center/18px}
+.cfm select option{color:#111}
+.cfm input:focus,.cfm select:focus{outline:0;border-bottom-color:var(--y)}
+.cf-btn{margin-top:.8rem;justify-self:stretch;min-height:56px;border:0;border-radius:999px;background:var(--y);color:var(--bk);font:1.15rem var(--ui);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:transform .25s,box-shadow .25s;box-shadow:0 12px 30px rgba(249,190,45,.25)}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(249,190,45,.35)}
+.cf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cfm small{text-align:center;color:var(--y);min-height:1.2em}
+.cf-or{margin:2.2rem 0 0;font:1rem var(--ui);opacity:.7}
+.cf-or a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+
 @media (max-width:640px){.lead .row{grid-template-columns:1fr}}
 </style>
-<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="color:var(--y);margin-bottom:-1px"><path fill="currentColor" d="M0 60C180 110 360 110 540 70S900 0 1080 30 1440 90 1440 90V110H0Z"/></svg>
-<section class="sec contact" id="contact" aria-labelledby="cta-title">
-  <div class="wrap contact-grid">
-    <div>
-      <span class="eyebrow" style="--c:var(--bk);color:var(--bk)"><i></i>יצירת קשר</span>
-      <h2 class="title split" id="cta-title">בואו נעשה <span class="y">WOW</span> באירוע שלכם</h2>
-      <div class="c-links fade">
-        <a class="btn btn-wa" href="https://wa.me/972549326454" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> וואטסאפ</a>
-        <a class="btn btn-ghost" href="tel:0549326454"><i class="fa-solid fa-phone"></i> <span dir="ltr">054-9326454</span></a>
-      </div>
-    </div>
-    <form class="lead fade" id="leadForm" novalidate>
-      <div class="row">
-        <label>שם<input id="fName" autocomplete="name" required></label>
-        <label>טלפון<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      </div>
-      <div class="row">
-        <label>מה חוגגים?
-          <select id="fType"><option>עיצוב אירוע</option><option>הפעלה / מופע</option><option>קרנבל כובעים</option><option>משלוח בלונים</option><option>אחר</option></select>
-        </label>
-        <label>תאריך<input id="fDate" type="date"></label>
-      </div>
-      <button class="btn btn-wa" type="submit"><i class="fa-brands fa-whatsapp"></i> שליחה בוואטסאפ</button>
-      <small id="formNote" role="status">הפרטים נשלחים אליי ישירות בוואטסאפ</small>
+<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="color:#17161b;margin-bottom:-1px"><path fill="currentColor" d="M0 60C180 110 360 110 540 70S900 0 1080 30 1440 90 1440 90V110H0Z"/></svg>
+<section class="sec cform" id="contact" aria-labelledby="cta-title">
+  <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="title split" id="cta-title">בואו נעשה WOW באירוע שלכם</h2>
+    <svg class="squig" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8c10-10 20 10 29 0s19 10 29 0 19 10 29 0 19 10 29 0" fill="none" stroke="var(--y)" stroke-width="4" stroke-linecap="round"/></svg>
+    <p class="cf-sub">השאירו פרטים, ואחזור אליכם בוואטסאפ</p>
+    <form class="cfm" id="leadForm" novalidate>
+      <label><span>שם</span><input id="fName" autocomplete="name" required></label>
+      <label><span>טלפון</span><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label><span>מה חוגגים?</span><select id="fType"><option>עיצוב אירוע</option><option>הפעלה / מופע</option><option>קרנבל כובעים</option><option>משלוח בלונים</option><option>אחר</option></select></label>
+      <label><span>תאריך</span><input id="fDate" type="date"></label>
+      <button class="cf-btn" type="submit"><i class="fa-brands fa-whatsapp"></i> שליחה</button>
+      <small id="formNote" role="status"></small>
     </form>
+    <p class="cf-or">או ישירות: <a href="tel:0549326454" dir="ltr">054-9326454</a></p>
   </div>
 </section>
 
