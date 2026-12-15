@@ -143,7 +143,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .blob.b2{inset:20% 0 -4% 12%;background:var(--pk);opacity:.9;animation-duration:14s;animation-direction:reverse;z-index:-1}
 @keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/52% 46% 54% 48%}33%{border-radius:42% 58% 38% 62%/58% 38% 62% 42%}66%{border-radius:52% 48% 64% 36%/40% 60% 40% 60%}}
 .hero-art img{position:absolute;bottom:0;left:50%;width:96%;translate:-50% 0;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
-.pop-bln{position:absolute;left:31%;top:24%;width:38%;aspect-ratio:.82;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8) 0 7%,transparent 20%),var(--y);box-shadow:inset -14px -20px 34px rgba(0,0,0,.2),0 0 60px rgba(249,190,45,.45);opacity:0;z-index:3;pointer-events:none}
+.pop-bln{position:absolute;left:31%;top:24%;width:38%;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8) 0 7%,transparent 20%),var(--y);box-shadow:inset -14px -20px 34px rgba(0,0,0,.2),0 0 60px rgba(249,190,45,.45);opacity:0;z-index:3;pointer-events:none}
 .pop-bln::before{content:'';position:absolute;top:99%;left:50%;translate:-50% 0;border-inline:9px solid transparent;border-bottom:12px solid var(--y)}
 .pop-bln::after{content:'';position:absolute;top:108%;left:50%;width:2px;height:70%;background:linear-gradient(rgba(255,255,255,.6),transparent)}
 .cf{position:absolute;left:50%;top:48%;width:10px;height:14px;border-radius:2px;opacity:0;z-index:4;pointer-events:none}
@@ -153,7 +153,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .g3{width:520px;height:520px;background:rgba(249,190,45,.2);bottom:-10%;left:35%;animation-duration:22s}
 @keyframes drift{to{transform:translate(60px,-40px) scale(1.1)}}
 @media (max-width:640px){.glow{filter:blur(40px);opacity:.6}.g1{width:220px;height:220px;top:4%;right:-10%}.g2{width:200px;height:200px;top:45%;left:-12%}.g3{width:260px;height:260px}}
-.fb{position:absolute;width:var(--s);aspect-ratio:.82;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 6%,transparent 18%),var(--c);box-shadow:inset -8px -12px 20px rgba(0,0,0,.18);animation:float var(--d,7s) ease-in-out infinite}
+.fb{position:absolute;width:var(--s);aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 6%,transparent 18%),var(--c);box-shadow:inset -8px -12px 20px rgba(0,0,0,.18);animation:float var(--d,7s) ease-in-out infinite}
 .fb::after{content:'';position:absolute;top:100%;left:50%;width:1.5px;height:120%;background:linear-gradient(rgba(255,255,255,.5),transparent);translate:-50% 0}
 @keyframes float{50%{transform:translateY(-22px) rotate(4deg)}}
 .js:not(.a-noanim) .hero-art img,.js:not(.a-noanim) .fb,.js:not(.a-noanim) .blob,.js:not(.a-noanim) .brand,.js:not(.a-noanim) .cue{visibility:hidden}
@@ -232,7 +232,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .about p{font-size:1.3rem;line-height:1.7;color:var(--mut);max-width:36ch;margin:1.2rem 0 0}
 .about-media{position:relative}
 .trio{list-style:none;padding:0;margin:3rem 0 0;display:flex;gap:clamp(.6rem,2vw,1.6rem);align-items:flex-start}
-.trio li{position:relative;width:clamp(104px,12vw,160px);aspect-ratio:.84;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.7) 0 6%,transparent 17%),var(--c);box-shadow:inset -10px -16px 26px rgba(0,0,0,.16),0 18px 30px color-mix(in srgb,var(--c) 30%,transparent);display:grid;place-items:center;text-align:center;color:#fff;transform-origin:50% 135%;rotate:var(--r);animation:sway 4.6s ease-in-out var(--d) infinite;transition:scale .4s var(--ease)}
+.trio li{position:relative;width:clamp(104px,12vw,160px);aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.7) 0 6%,transparent 17%),var(--c);box-shadow:inset -10px -16px 26px rgba(0,0,0,.16),0 18px 30px color-mix(in srgb,var(--c) 30%,transparent);display:grid;place-items:center;text-align:center;color:#fff;transform-origin:50% 135%;rotate:var(--r);animation:sway 4.6s ease-in-out var(--d) infinite;transition:scale .4s var(--ease)}
 .trio li:nth-child(2){margin-top:2.2rem}
 .trio li::before{content:'';position:absolute;top:99%;left:50%;translate:-50% 0;border-inline:8px solid transparent;border-bottom:11px solid var(--c)}
 .trio li::after{content:'';position:absolute;top:108%;left:50%;width:2px;height:clamp(50px,6vw,80px);background:linear-gradient(var(--c),transparent);translate:-50% 0}
@@ -319,7 +319,7 @@ html.a-noanim .cl-track{animation:none;width:auto;flex-wrap:wrap;justify-content
 .qc{position:relative;background:#fff;border-radius:var(--r);padding:2.6rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
 .qc:nth-child(3n+2){margin-top:2.4rem}
 .qc:hover{rotate:0deg;translate:0 -6px;box-shadow:0 26px 50px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04)}
-.qc::before{content:'״';position:absolute;top:-22px;inset-inline-start:1.6rem;width:48px;aspect-ratio:.84;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc::before{content:'״';position:absolute;top:-22px;inset-inline-start:1.6rem;width:48px;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
 .qc blockquote{margin:0 0 1.2rem;font:clamp(1.08rem,1.4vw,1.2rem)/1.65 'Heebo',sans-serif;color:var(--ink)}
 .qc figcaption{font:.98rem var(--ui);color:var(--mut)}
 .qc figcaption b{color:var(--ink);font-weight:400}
