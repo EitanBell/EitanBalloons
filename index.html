@@ -316,10 +316,11 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 @media (prefers-reduced-motion:reduce){.cl-view{-webkit-mask:none;mask:none}.cl-track{width:auto;flex-wrap:wrap;justify-content:center}.cl-track li[aria-hidden]{display:none}}
 html.a-noanim .cl-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}html.a-noanim .cl-track li{animation:none}html.a-noanim .cl-track li[aria-hidden]{display:none}html.a-noanim .cl-view{-webkit-mask:none;mask:none}
 .qwall{list-style:none;margin:3.5rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem);max-width:1120px;text-align:start;align-items:start}
-.qc{position:relative;background:#fff;border-radius:var(--r);padding:2.6rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
+.qc{position:relative;background:#fff;border-radius:var(--r);padding:3.2rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
 .qc:nth-child(3n+2){margin-top:2.4rem}
 .qc:hover{rotate:0deg;translate:0 -6px;box-shadow:0 26px 50px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04)}
-.qc::before{content:'״';position:absolute;top:-22px;inset-inline-start:1.6rem;width:48px;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc::before{content:'״';position:absolute;top:-26px;inset-inline-start:1.6rem;width:50px;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc::after{content:'';position:absolute;top:31px;inset-inline-start:calc(1.6rem + 25px);translate:50% 0;width:8px;height:8px;rotate:45deg;border-radius:2px 0 3px 0;background:color-mix(in srgb,var(--c) 80%,#000);box-shadow:4px 4px 0 -2px transparent}
 .qc blockquote{margin:0 0 1.2rem;font:clamp(1.08rem,1.4vw,1.2rem)/1.65 'Heebo',sans-serif;color:var(--ink)}
 .qc figcaption{font:.98rem var(--ui);color:var(--mut)}
 .qc figcaption b{color:var(--ink);font-weight:400}
