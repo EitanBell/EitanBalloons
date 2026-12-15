@@ -16,12 +16,13 @@
 <meta property="og:image" content="https://www.eitan-balloons.co.il/img/sh-hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="img/sh-hero.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/NoaShalev.woff2" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove('js')},2500)</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove('js')},1500)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"הפעלות ומופעי בלונים","serviceType":"Balloon shows and kids entertainment","areaServed":"נתניה והסביבה","url":"https://www.eitan-balloons.co.il/shows","provider":{"@type":"LocalBusiness","name":"איתן בלונים","telephone":"+972549326454","url":"https://www.eitan-balloons.co.il/"}}
 </script>
@@ -51,9 +52,9 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .wave{display:block;width:100%;height:clamp(40px,7vw,110px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
 <style>
 /* ===== inner-page hero (shared by all inner pages) ===== */
 .phero{position:relative;background:var(--bk);color:#fff;padding:8.5rem 0 0;overflow:hidden;isolation:isolate}
