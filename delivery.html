@@ -275,6 +275,9 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .about-pic img{width:100%;height:115%;object-fit:cover;object-position:30% 50%}
 .about p{font-size:1.3rem;line-height:1.7;color:var(--mut);max-width:36ch;margin:1.2rem 0 0}
 .about-media{position:relative}
+.about .story{margin-top:1.4rem;border-inline-start:3px solid var(--y);padding-inline-start:1.2rem}
+.about .story p{font-size:1.08rem;line-height:1.75;margin:0 0 .8rem;max-width:44ch}
+.about .story p:last-child{margin:0;color:var(--ink);font-weight:500}
 .trio{list-style:none;padding:0;margin:3rem 0 0;display:flex;gap:clamp(.6rem,2vw,1.6rem);align-items:flex-start}
 .trio li{position:relative;width:clamp(104px,12vw,160px);aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.7) 0 6%,transparent 17%),var(--c);box-shadow:inset -10px -16px 26px rgba(0,0,0,.16),0 18px 30px color-mix(in srgb,var(--c) 30%,transparent);display:grid;place-items:center;text-align:center;color:#fff;transform-origin:50% 135%;rotate:var(--r);animation:sway 4.6s ease-in-out var(--d) infinite;transition:scale .4s var(--ease)}
 .trio li:nth-child(2){margin-top:2.2rem}
@@ -325,10 +328,12 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 @media (prefers-reduced-motion:reduce){.cl-view{-webkit-mask:none;mask:none}.cl-track{width:auto;flex-wrap:wrap;justify-content:center}.cl-track li[aria-hidden]{display:none}}
 html.a-noanim .cl-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}html.a-noanim .cl-track li{animation:none}html.a-noanim .cl-track li[aria-hidden]{display:none}html.a-noanim .cl-view{-webkit-mask:none;mask:none}
 .qwall{list-style:none;margin:3.5rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem);max-width:1120px;text-align:start;align-items:start}
-.qc{position:relative;background:#fff;border-radius:var(--r);padding:2.6rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
+.qc{position:relative;background:#fff;border-radius:var(--r);padding:4.2rem 1.8rem 1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
 .qc:nth-child(3n+2){margin-top:2.4rem}
 .qc:hover{rotate:0deg;translate:0 -6px;box-shadow:0 26px 50px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.04)}
-.qc::before{content:'״';position:absolute;top:-22px;inset-inline-start:1.6rem;width:48px;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc::before{content:'״';position:absolute;top:-26px;inset-inline-start:1.6rem;width:50px;aspect-ratio:.84;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;display:grid;place-items:center;padding-top:.5rem;box-sizing:border-box;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 7%,transparent 19%),var(--c);color:#fff;font:2.6rem/1 var(--h);box-shadow:inset -5px -7px 12px rgba(0,0,0,.15)}
+.qc figure::before{content:'';position:absolute;top:31px;inset-inline-start:calc(1.6rem + 25px);translate:50% 0;width:8px;height:8px;rotate:45deg;border-radius:2px 0 3px 0;background:color-mix(in srgb,var(--c) 80%,#000);box-shadow:4px 4px 0 -2px transparent}
+.qc::after{content:'';position:absolute;top:37px;inset-inline-start:calc(1.6rem + 25px);translate:50% 0;width:2px;height:26px;background:linear-gradient(color-mix(in srgb,var(--c) 70%,#999),transparent);rotate:6deg;transform-origin:top}
 .qc blockquote{margin:0 0 1.2rem;font:clamp(1.08rem,1.4vw,1.2rem)/1.65 'Heebo',sans-serif;color:var(--ink)}
 .qc figcaption{font:.98rem var(--ui);color:var(--mut)}
 .qc figcaption b{color:var(--ink);font-weight:400}
@@ -369,6 +374,7 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
 .cfm input,.cfm select{width:100%;min-width:0;box-sizing:border-box;font:17px 'Heebo',sans-serif;color:#fff;background:transparent;border:0;border-bottom:2px solid rgba(249,190,45,.45);border-radius:0;padding:.55rem 0;min-height:46px;transition:border-color .3s;-webkit-appearance:none;appearance:none;color-scheme:dark}
 .cfm select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9be2d' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left .2rem center/18px}
 .cfm select option{color:#111}
+.cfm select:has(option[value=""]:checked){color:rgba(255,255,255,.45)}
 .cfm input:focus,.cfm select:focus{outline:0;border-bottom-color:var(--y)}
 .cf-btn{margin-top:.8rem;justify-self:stretch;min-height:56px;border:0;border-radius:999px;background:var(--y);color:var(--bk);font:1.15rem var(--ui);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:transform .25s,box-shadow .25s;box-shadow:0 12px 30px rgba(249,190,45,.25)}
 .cf-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(249,190,45,.35)}
@@ -481,7 +487,7 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
     <form class="cfm" id="leadForm" novalidate>
       <label><span>שם</span><input id="fName" autocomplete="name" required></label>
       <label><span>טלפון</span><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label><span>לאיזה אירוע?</span><select id="fType"><option>יום הולדת</option><option>ברית / בר-בת מצווה</option><option>ליולדת או לחולה</option><option>חזרה מהצבא / מחו״ל</option><option>סתם כי אוהבים</option><option>סיום לימודים</option><option>אחר</option></select></label>
+      <label><span>לאיזה אירוע?</span><select id="fType"><option value="" selected disabled>בחרו…</option><option>יום הולדת</option><option>ברית / בר-בת מצווה</option><option>ליולדת או לחולה</option><option>חזרה מהצבא / מחו״ל</option><option>סתם כי אוהבים</option><option>סיום לימודים</option><option>אחר</option></select></label>
       <label><span>תאריך המשלוח</span><input id="fDate" type="date"></label>
       <button class="cf-btn" type="submit"><i class="fa-brands fa-whatsapp"></i> שליחה</button>
       <small id="formNote" role="status"></small>
@@ -596,7 +602,7 @@ $('leadForm').addEventListener('submit', e => {
   if (!v('fName') || !v('fPhone')) { note.textContent = 'נא למלא שם וטלפון'; note.style.color = 'var(--pk)'; (v('fName') ? $('fPhone') : $('fName')).focus(); return; }
   if (v('fPhone').replace(/\D/g, '').length < 9) { note.textContent = 'נראה שמספר הטלפון חסר ספרות'; note.style.color = 'var(--pk)'; $('fPhone').focus(); return; }
   const date = v('fDate') ? new Date(v('fDate') + 'T12:00').toLocaleDateString('he-IL') : 'עוד לא נקבע';
-  const msg = `היי איתן! 🎈\nשם: ${v('fName')}\nטלפון: ${v('fPhone')}\nמשלוח בלונים ל: ${v('fType')}\nתאריך: ${date}`;
+  const msg = `היי איתן! 🎈\nשם: ${v('fName')}\nטלפון: ${v('fPhone')}\nמה חוגגים: ${v('fType') || 'עוד לא בחרו'}\nתאריך: ${date}`;
   const a = document.createElement('a'); a.href = 'https://wa.me/972549326454?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.click();
   note.style.color = ''; note.textContent = 'נפתח וואטסאפ עם הפרטים, רק ללחוץ שליחה';
 });
