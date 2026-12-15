@@ -653,7 +653,7 @@ gsap.set(['#nav .nav-in', '.cue'], {opacity: 0});
 gsap.set(pb, {y: innerHeight * .6, scale: .35, opacity: 1});
 
 const tl = gsap.timeline({defaults: {ease: 'expo.out'}, delay: .05});
-tl.timeScale(2.4);
+tl.timeScale(1.75);
 tl.to('.glow', {opacity: matchMedia('(max-width:640px)').matches ? .6 : 1, scale: 1, duration: 1.8, stagger: .15, ease: 'sine.out'})
   // balloon drifts up with a little sway
   .to(pb, {y: 0, duration: 1.15, ease: 'power3.out'}, .1)
