@@ -161,6 +161,32 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .vid-play:focus-visible{outline:3px solid var(--sk);outline-offset:8px}
 @media (max-width:900px){.vid-grid{grid-template-columns:1fr;text-align:center}.vid-txt p{margin-inline:auto}.vid-frame{width:min(78vw,340px)}}
 /* carnival stalls */
+.st-inc{display:block;margin:.9rem 0 .1rem;font:.9rem var(--ui,'Varela Round'),sans-serif;color:#8a8a8a;text-align:start}
+.stall.star .st-inc{color:rgba(255,255,255,.55)}
+.st-add{margin:1rem 0 0;padding:1rem 1rem .8rem;border-radius:18px;background:color-mix(in srgb,var(--c) 13%,#fff);border:2px dashed var(--c);text-align:start;position:relative}
+.st-add-h{position:absolute;top:-.85rem;inset-inline-start:1rem;background:var(--c);color:#fff;font:.88rem var(--ui,'Varela Round'),sans-serif;padding:.2rem .75rem;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.st-add ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.45rem}
+.st-add li{position:relative;padding-inline-start:1.5rem;font:1rem/1.4 var(--ui,'Varela Round'),sans-serif;color:var(--ink,#1d1d1d)}
+.st-add li::before{content:'+';position:absolute;inset-inline-start:0;top:-.05rem;font:700 1.15rem/1.2 var(--ui,'Varela Round'),sans-serif;color:var(--c)}
+.st-add li b{color:var(--c);filter:brightness(.85)}
+.stall.star .st-add{background:rgba(249,190,45,.12);border-color:var(--y)}
+.stall.star .st-add-h{color:var(--bk)}
+.stall.star .st-add li{color:#fff}.stall.star .st-add li b{color:var(--y);filter:none}
+.st-was{margin-top:.7rem;font:.85rem var(--ui,'Varela Round'),sans-serif;color:rgba(255,255,255,.6)}.st-was s{text-decoration-thickness:2px;text-decoration-color:var(--pk)}
+.stall:not(.star) .st-was{color:#888}
+.st-was+.st-price{margin-top:.1rem}
+.st-price{display:flex;align-items:baseline;justify-content:center;gap:.25rem;margin:.6rem 0 .2rem}
+.st-price b{font:clamp(2.6rem,4.4vw,3.4rem)/1 var(--h,'NoaShalev'),sans-serif;color:var(--c)}
+.st-price span{font:1.4rem var(--ui,'Varela Round'),sans-serif;color:var(--c)}
+.stall.star .st-price b{background:linear-gradient(160deg,#fff3c4,var(--y) 50%,#e0a321);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-sub{display:block;text-align:center;font:1rem var(--ui,'Varela Round'),sans-serif;color:var(--y);margin-top:.2rem}
+.st-line strong{display:block;font:1.15rem/1.35 var(--ui,'Varela Round'),sans-serif;margin-bottom:.3rem;color:inherit}
+.stall.star .st-line strong{color:#fff}
+.st-fine{margin:.8rem 0 0;font-size:.92rem;line-height:1.5;color:#555;background:rgba(60,163,247,.08);border-radius:12px;padding:.55rem .8rem;text-align:start}
+.st-value{margin:.7rem 0 0;font-size:.8rem;line-height:1.4;color:#8a8a8a;text-align:center}
+.stall.star .st-list li b{color:var(--y)}
+.stall.second .st-list li.plus{color:var(--ink,#1d1d1d)!important}.stall.second .st-list li.plus::before{background:var(--pk);box-shadow:0 0 8px rgba(248,75,108,.5)}
+.stall.star .st-list li.plus{color:#fff!important;font-weight:400}
 .hats-h{font-size:clamp(2.4rem,5.2vw,4.6rem)!important;line-height:1.08}
 .hats-h em{font-size:.72em;display:inline-block;margin-top:.15em}
 .stalls{list-style:none;margin:4rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,2.6rem);max-width:1140px;align-items:end}
@@ -218,7 +244,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
 .stall.basic{filter:drop-shadow(0 14px 26px rgba(0,0,0,.06))}
 .stall.basic .st-go{background:transparent;color:var(--sk);border:2px solid var(--sk);box-shadow:none}
 .stall.basic .st-go:hover{background:var(--sk);color:#fff}
-@media (max-width:900px){.stalls{grid-template-columns:1fr;max-width:440px;gap:3.4rem}.stall.star{order:-2;translate:0 0}.stall.second{order:-1;translate:0 0}.stall.star:hover{translate:0 -10px}}
+@media (max-width:900px){.stalls{grid-template-columns:1fr;max-width:440px;gap:3.4rem}.stall.star{translate:0 0}.stall.second{translate:0 0}.stall.star:hover{translate:0 -10px}}
 /* lights-off CTA */
 .party{position:relative;overflow:hidden;text-align:center;background:var(--cream,#fbf7f0);transition:background-color .9s ease;padding-block:clamp(5rem,10vw,8rem)}
 .party.lit{background:#0d0b14}
@@ -566,44 +592,44 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
       <li class="stall basic" style="--c:var(--sk)">
         <div class="awn" aria-hidden="true"></div>
         <div class="st-body">
-          <span class="st-kind">משלוח כובעים</span>
-          <div class="st-num"><b>60</b><span>כובעים<br>מעוצבים</span></div>
-          <p class="st-line">מגיעים מוכנים לאולם, ואתם מחלקים</p>
-          <ul class="st-list"><li>60 כובעים מעוצבים לריקודים</li><li>כובע וצמיד מיוחדים לחוגג/ת</li><li>מסגרת צילום מבלונים</li><li>הוראות חלוקה פשוטות</li></ul>
-          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%21%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%22%D7%9E%D7%A9%D7%9C%D7%95%D7%97%20%D7%9B%D7%95%D7%91%D7%A2%D7%99%D7%9D%22%20%F0%9F%8E%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> לבדוק תאריך</a>
-        </div>
-      </li>
-      <li class="stall star" style="--c:var(--y)">
-        <span class="st-sign" aria-hidden="true">הכי שווה</span>
-        <div class="awn" aria-hidden="true"><i class="bulbs"></i></div>
-        <div class="st-body">
-          <span class="st-kind">קרנבל <span class="vip">VIP</span></span>
-          <div class="st-num"><b>60</b><span>כובעים<br>+ 45 דק' יצירה חיה</span></div>
-          <p class="st-line">החוויה המלאה. הכל כלול, ואני ברחבה איתכם</p>
-          <ul class="st-list">
-            <li>60 כובעים מעוצבים לריקודים</li>
-            <li>כובע וצמיד מיוחדים לחוגג/ת</li>
-            <li>מסגרת צילום מבלונים</li>
-            <li class="plus">שרוול צמידים לכל הרחבה <em>רק ב-VIP</em></li>
-            <li class="plus">45 דקות של יצירה חיה ברחבת הריקודים <em>רק ב-VIP</em></li>
-          </ul>
-          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%21%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%22%D7%A7%D7%A8%D7%A0%D7%91%D7%9C%20VIP%22%20%F0%9F%8E%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> אני רוצה VIP</a>
-          <span class="st-note">הכובעים ממשיכים להיווצר מול האורחים, וכל הרחבה חוגגת עד הסוף</span>
+          <span class="st-kind">קרנבל בסיס</span>
+          <p class="st-line"><strong>קרנבל צבעוני שמגיע עד אליכם!</strong>כובעים שמשגעים את רחבת הריקודים ומקפיצים לכם את האירוע.</p>
+          <div class="st-was">במקום <s dir="ltr">2,300 ₪</s></div><div class="st-price"><b dir="ltr">2,000</b><span>₪</span></div>
+          <span class="st-inc">מה כלול:</span>
+          <ul class="st-list"><li>60 כובעי בלונים מוכנים מראש</li><li>כובע וצמיד מיוחדים לחוגג/ת</li><li>מכניסים את הכובעים לרחבת הריקודים והאנרגיות עולות ברגע אחד!</li><li>ניהול החלוקה ותפעול הפעילות מול האורחים</li><li>מסגרת צילום בצורת לב או מלבן</li></ul>
+          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%A2%D7%91%D7%95%D7%A8%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A7%D7%A8%D7%A0%D7%91%D7%9C%20%D7%91%D7%A1%D7%99%D7%A1%20%D7%91%D7%9E%D7%97%D7%99%D7%A8%202%2C000%20%E2%82%AA." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> אני רוצה את חבילת הבסיס</a>
         </div>
       </li>
       <li class="stall second" style="--c:var(--pk)">
-        <span class="st-tag" aria-hidden="true">מומלץ</span>
+        <span class="st-tag" aria-hidden="true">הבחירה המומלצת</span>
         <div class="awn" aria-hidden="true"></div>
         <div class="st-body">
-          <span class="st-kind">קרנבל עם איתן</span>
-          <div class="st-num"><b>60</b><span>כובעים<br>+ איתן מחלק</span></div>
-          <p class="st-line">אני מגיע, מחלק ומעלה את האנרגיות</p>
-          <ul class="st-list"><li>60 כובעים מעוצבים לריקודים</li><li>כובע וצמיד מיוחדים לחוגג/ת</li><li>מסגרת צילום מבלונים</li><li>אתם נהנים, אני דואג לחלוקה</li></ul>
-          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%21%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%22%D7%A7%D7%A8%D7%A0%D7%91%D7%9C%20%D7%A2%D7%9D%20%D7%90%D7%99%D7%AA%D7%9F%22%20%F0%9F%8E%A9" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> לבדוק תאריך</a>
+          <span class="st-kind">קרנבל ספיישל</span>
+          <p class="st-line"><strong>קרנבל ובנוסף הכנה של כובעים ויצירות ברחבת הריקודים!</strong>שעה של קרנבל חי, יצירה ואינטראקציה: חוויה שהאורחים לא רק מקבלים, אלא משתתפים בה.</p>
+          <div class="st-was">במקום <s dir="ltr">3,200 ₪</s></div><div class="st-price"><b dir="ltr">2,800</b><span>₪</span></div>
+          <span class="st-inc">מה כלול:</span>
+          <ul class="st-list"><li>60 כובעי בלונים מוכנים מראש</li><li>כובע וצמיד מיוחדים לחוגג/ת</li><li>מכניסים את הכובעים לרחבת הריקודים והאנרגיות עולות ברגע אחד!</li><li>ניהול החלוקה ותפעול הפעילות מול האורחים</li><li>מסגרת צילום בצורת לב או מלבן</li></ul>
+          <div class="st-add"><span class="st-add-h"><i class="fa-solid fa-plus" aria-hidden="true"></i> התוספות בחבילה</span><ul><li><b>שעה שלמה</b> של הכנת כובעים ויצירות מול האורחים ברחבה. <b>ללא הגבלת כמות היצירות</b>, עבודה מהירה מלאה בכיף!</li></ul></div>
+          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%A2%D7%91%D7%95%D7%A8%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A7%D7%A8%D7%A0%D7%91%D7%9C%20%D7%A1%D7%A4%D7%99%D7%99%D7%A9%D7%9C%20%D7%91%D7%9E%D7%97%D7%99%D7%A8%202%2C800%20%E2%82%AA." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> אני רוצה את קרנבל ספיישל</a>
+        </div>
+      </li>
+      <li class="stall star" style="--c:var(--y)">
+        <span class="st-sign" aria-hidden="true">חוויית הפרימיום</span>
+        <div class="awn" aria-hidden="true"><i class="bulbs"></i></div>
+        <div class="st-body">
+          <span class="st-kind">קרנבל איתן <span class="vip">VIP</span></span>
+          <span class="st-sub">הקרנבל שלא נגמר</span>
+          <p class="st-line"><strong>הולכים על כל החוויה? איתן איתכם משעת הריקודים ועד סוף האירוע!</strong>יותר כובעים, תוספות מיוחדות, פינת צילום מעוצבת ויצירת בלונים לאורך כל מסיבת הריקודים.</p>
+          <div class="st-was">במקום <s dir="ltr">5,600 ₪</s></div><div class="st-price"><b dir="ltr">3,900</b><span>₪</span></div>
+          <span class="st-inc">מה כלול:</span>
+          <ul class="st-list"><li>כובע וצמיד מיוחדים לחוגג/ת</li><li>מכניסים את הכובעים לרחבת הריקודים והאנרגיות עולות ברגע אחד!</li><li>ליווי ותפעול הפעילות לאורך כל הקרנבל</li></ul>
+          <div class="st-add"><span class="st-add-h"><i class="fa-solid fa-plus" aria-hidden="true"></i> התוספות בחבילה</span><ul><li><b>70 כובעי בלונים</b> מוכנים מראש, 10 יותר מבסיס</li><li><b>שרוול צמידים מיוחד</b> לחלוקה לאורחים</li><li><b>מסגרת צילום מעוצבת, גדולה ומיוחדת</b>, בעיצוב אישי לאירוע</li><li><b>יצירה ברחבה ללא הגבלת שעה</b>, משעת הריקודים ועד סוף האירוע</li></ul></div>
+          <a class="st-go" href="https://wa.me/972549326454?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%A2%D7%91%D7%95%D7%A8%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%A7%D7%A8%D7%A0%D7%91%D7%9C%20%D7%90%D7%99%D7%AA%D7%9F%20VIP%20%D7%91%D7%9E%D7%97%D7%99%D7%A8%203%2C900%20%E2%82%AA." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> אני רוצה את חבילת VIP</a>
+          <span class="st-note">לא צריך לבחור רגע אחד של קרנבל: איתן נשאר ויוצר עד סוף האירוע</span>
         </div>
       </li>
     </ul>
-    <p class="also">לא בטוחים מה מתאים? <a href="#contact">ספרו לי על האירוע ואמליץ ←</a></p>
+    <p class="also">לא בטוחים מה מתאים?<br><a href="#contact">ספרו לי על האירוע ואמליץ ←</a></p>
   </div>
 </section>
 
@@ -647,12 +673,12 @@ form.lead{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,3vw,2.6rem
     <span class="eyebrow" style="--c:var(--gn)"><i></i>שאלות ששואלים</span>
     <h2 class="title split" id="faq-title">לפני שמזמינים</h2>
     <div class="faq">
-      <details style="--c:var(--pk)"><summary>מתי מכינים את הכובעים?</summary><p>את הכובעים אני מכין במהלך היום, בהתאמה אישית לאירוע שלכם, והם מגיעים מוכנים לחלוקה. בקרנבל VIP אני ממשיך ליצור עוד כובעים וצמידים גם בזמן האירוע.</p></details>
+      <details style="--c:var(--pk)"><summary>מתי מכינים את הכובעים?</summary><p>את הכובעים אני מכין במהלך היום, בהתאמה אישית לאירוע שלכם, והם מגיעים מוכנים לחלוקה. בחבילות קרנבל ספיישל ו-VIP אני גם יוצר כובעים חדשים מול האורחים ברחבה.</p></details>
       <details style="--c:var(--sk)"><summary>זה מתאים גם לילדים?</summary><p>בהחלט. הכובעים מתאימים לכל הגילאים, מילדים קטנים ועד סבא וסבתא, וזה בדיוק הקסם.</p></details>
       <details style="--c:var(--or)"><summary>כמה זמן הכובעים מחזיקים?</summary><p>הכובעים יכולים להחזיק כמזכרת גם יותר משבוע אחרי האירוע, ואפשר לקחת אותם הביתה.</p></details>
       <details style="--c:var(--gn)"><summary>לאן מגיעים?</summary><p>לרוב אזורי הארץ. כתבו לי ונבדוק יחד.</p></details>
       <details style="--c:var(--y)"><summary>כמה זמן מראש צריך להזמין?</summary><p>מומלץ לפחות שבועיים מראש, כי התאריכים בעונה נתפסים מהר. שלחו הודעה עם התאריך ופרטי האירוע.</p></details>
-      <details style="--c:var(--pk)"><summary>מה ההבדל בין משלוח לקרנבל עם איתן?</summary><p>במשלוח הכובעים מגיעים מוכנים ואתם מחלקים בעצמכם. בקרנבל עם איתן אני נמצא ברחבה, מחלק ומעלה את האנרגיות.</p></details>
+      <details style="--c:var(--pk)"><summary>מה ההבדל בין החבילות?</summary><p>בקרנבל בסיס אני מגיע ומחלק 60 כובעים מוכנים מראש. בקרנבל ספיישל נוספת שעה של יצירה חיה ברחבה. ב-VIP יש 70 כובעים, שרוול צמידים, מסגרת צילום גדולה ומעוצבת, ואני נשאר ויוצר משעת הריקודים ועד סוף האירוע.</p></details>
     </div>
   </div>
 </section>
@@ -769,7 +795,9 @@ $('ribbon').innerHTML = [...WORDS, ...WORDS, ...WORDS].map(w => `<span>${w}</spa
 const GALLERY = [
   ['h-g1','חתן וכלה רוקדים עם כובעי בלונים בצבעי הקשת'],['h-g2','אורח באירוע עם כובע בלונים בצבעי הקשת'],['h-g3','ילדה עם כובע בלונים ורוד ולבן'],
   ['h-g4','אורחת רוקדת עם כובע בלונים לבן ענק'],['h-g5','איתן עם מסכת בלונים של דמות עם ראסטות'],['h-g6','ילדה עם כתר בלונים לבן וזהב באירוע'],
-  ['h-g7','שתי ילדות עם כובעי בלונים וצמידים'],['h-g8','רחבת ריקודים בתאורה סגולה עם כובעי בלונים זוהרים']
+  ['h-g7','שתי ילדות עם כובעי בלונים וצמידים'],['h-g8','רחבת ריקודים בתאורה סגולה עם כובעי בלונים זוהרים'],
+  ['h-f2','מסגרת צילום מבלונים עם חתן וכלה ופרח ורוד'],['h-f3','מסגרת צילום מבלונים ירוקה עם פרח ורוד ובלוני 12'],['h-f1','מסגרת צילום מבלונים לבר מצווה עם דמות ומספר 13'],['h-f4','מסגרת צילום מבלונים עם זוג מתחבק ולבבות אדומים'],
+  ['h-g9','מסכת בלונים של ארנב עם כובע צבעוני וגזר'],['h-g10','ילדה עם כתר בלונים ורוד ומסגרת לב'],['h-g11','אורח מחייך עם מסכת בלונים של דמות עם ראסטות'],['h-g12','איתן עם מסגרת לב צבעונית מבלונים וכובע קשת']
 ];
 const grid = $('grid');
 grid.innerHTML = GALLERY.map(([f,a],i) => `<button data-i="${i}" aria-label="הגדלה: ${a}"><img src="img/${f}.webp" alt="${a}" loading="lazy" decoding="async" width="900" height="900"></button>`).join('');
