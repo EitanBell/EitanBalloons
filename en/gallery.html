@@ -193,6 +193,7 @@ h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.06;letter-spacing:-.
 .ddm a:hover,.ddm a.act{background:var(--y2)}
 .icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:1.15rem;border:0;cursor:pointer;flex:none}
 .ib-wa{background:#25D366;color:#fff}.ib-ig{color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.ib-y{background:var(--y);color:var(--bk)}
+.ib-lang{display:none;background:#fff;color:var(--bk);box-shadow:inset 0 0 0 2px var(--y);font-family:var(--ui);font-size:.88rem;line-height:1}.ib-lang[lang=he]{font-size:.76rem}
 #burger{display:none}
 @media (max-width:1000px){
   .nav-links>li>a::after{position:static;display:inline-block;translate:none;margin-inline-start:.6rem;vertical-align:middle}
@@ -202,8 +203,11 @@ h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.06;letter-spacing:-.
   .nav-links{position:fixed;top:90px;right:.8rem;left:.8rem;flex-direction:column;background:#fff;color:var(--ink);padding:1rem;border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.15);display:none;margin:0}
   .nav-links.open{display:flex}
   .ddm{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 1rem 0 0}
-  #burger{display:grid;margin-inline-start:auto}
+  #burger{display:grid}
+  .nav-in>.ib-lang{display:grid;margin-inline-start:auto}
 }
+@media (max-width:420px){.nav-in{gap:.5rem}}
+@media (max-width:340px){.nav-in{gap:.3rem}.nav-in>.icon-btn{width:44px;height:44px}}
 </style>
 <nav id="nav" aria-label="Main navigation">
   <div class="nav-in">
@@ -217,6 +221,7 @@ h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.06;letter-spacing:-.
     </ul>
     <a class="icon-btn ib-y" href="tel:+972549326454" aria-label="Call +972 54-932-6454"><i class="fa-solid fa-phone"></i></a>
     <a class="icon-btn ib-ig" href="https://instagram.com/eitan_balloons" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="icon-btn ib-lang" href="/gallery" lang="he" hreflang="he">עברית</a>
     <button class="icon-btn ib-pk" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i class="fa-solid fa-bars"></i></button>
   </div>
 </nav>
