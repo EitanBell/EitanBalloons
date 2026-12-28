@@ -8,7 +8,10 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+  // אחרי מעבר אוטומטי לאנגלית (lang.js) מדווחים מאיפה הגולש הגיע במקור
+  try { var ref = sessionStorage.getItem('eb-ref'); if (ref) { cfg.page_referrer = ref; sessionStorage.removeItem('eb-ref'); } } catch (e) {}
+  gtag('config', GA, cfg);
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
