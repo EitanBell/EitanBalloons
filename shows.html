@@ -212,6 +212,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;margin:0}
       <li><a href="/gallery">גלריה</a></li>
       <li><a href="/#testimonials">המלצות</a></li>
       <li><a href="#contact">יצירת קשר</a></li>
+      <li style="--c:var(--y)"><a href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a></li>
     </ul>
     <a class="icon-btn ib-y" href="tel:0549326454" aria-label="התקשרו 054-9326454"><i class="fa-solid fa-phone"></i></a>
     <a class="icon-btn ib-ig" href="https://instagram.com/eitan_balloons" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם"><i class="fa-brands fa-instagram"></i></a>
@@ -540,6 +541,7 @@ footer small{opacity:.6}
     <a href="#contact">יצירת קשר</a>
     <a href="/courses">קורסים</a>
     <a href="/privacy">פרטיות</a>
+    <a href="/en/" lang="en" hreflang="en" aria-label="English version">English</a>
   </div>
   <div class="fsoc">
     <a href="https://www.facebook.com/EitanBalloonsMain/" class="soc-fb" title="פייסבוק" aria-label="פייסבוק" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
@@ -642,7 +644,7 @@ $('leadForm').addEventListener('submit', e => {
 const burger = $('burger'), links = $('navLinks'), nav = $('nav');
 burger.onclick = () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); if (window.__lenis) o ? window.__lenis.stop() : window.__lenis.start(); burger.innerHTML = o ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>'; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { burger.click(); burger.focus(); } });
-document.addEventListener('click', e => { if (links.classList.contains('open') && !e.target.closest('#nav')) burger.click(); });
+document.addEventListener('click', e => { if (links.classList.contains('open') && !e.composedPath().includes(nav)) burger.click(); });
 let lastY = 0;
 links.addEventListener('click', e => { if (e.target.closest('a') && links.classList.contains('open')) burger.click(); });
 const onScroll = y => { nav.classList.toggle('scrolled', y > 60); nav.classList.toggle('hide', y > 400 && y > lastY && !links.classList.contains('open')); lastY = y; };
