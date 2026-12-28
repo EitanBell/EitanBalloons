@@ -2,7 +2,7 @@
    להדביק כאן את מזהה המדידה, בצורה G-XXXXXXXXXX. כשהוא ריק שום דבר לא נטען.
    דף הנחיתה lp-delivery.html מודד לבד: שם מדביקים את אותו מזהה ב-window.LP. */
 (function () {
-  var GA = '';
+  var GA = 'G-10P0MG4D2S';
   if (!GA || location.hostname !== 'www.eitan-balloons.co.il') return;
 
   window.dataLayer = window.dataLayer || [];
