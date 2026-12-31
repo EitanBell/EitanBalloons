@@ -1,4 +1,5 @@
-/* מעבר אוטומטי לאנגלית לפי שפת המכשיר, ושמירת השפה שהגולש בחר.
+/* בישראל (לפי אזור הזמן של המכשיר) האתר תמיד נפתח בעברית. בחו"ל: מעבר אוטומטי לאנגלית
+   לפי שפת המכשיר, ושמירת השפה שהגולש בחר.
    נטען ראשון בדף, לפני שמשהו מוצג. דף חדש שיש לו גרסה באנגלית: להוסיף ל-EN. */
 (function () {
   var EN = {'/': '/en/', '/courses': '/en/courses', '/gallery': '/en/gallery', '/privacy': '/en/privacy'};
@@ -10,9 +11,22 @@
   var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   var hebrew = [].some.call(langs, function (l) { return /^(he|iw)\b/i.test(l); });
 
-  if (!isEn && EN[path]) {
-    // מנועי חיפוש ותצוגות קישור נשארים בדף שביקשו, כדי ששתי השפות יופיעו בגוגל
-    var bot = /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent);
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var israel = /^(Asia\/(Jerusalem|Tel_Aviv)|Israel)$/.test(zone);
+  // מנועי חיפוש ותצוגות קישור נשארים בדף שביקשו, כדי ששתי השפות יופיעו בגוגל
+  var bot = /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent);
+
+  // בישראל, מי שהגיע ממנוע חיפוש לדף באנגלית עובר לדף המקביל בעברית
+  if (isEn && israel && !bot && /^(https?:\/\/([\w-]+\.)*(google|bing|duckduckgo|yahoo|ecosia)\.[a-z.]+(\/|$)|android-app:\/\/com\.google\.)/.test(document.referrer)) {
+    for (var he in EN) if (EN[he].replace(/\/$/, '') === path.replace(/\/$/, '')) {
+      set('sessionStorage', 'eb-ref', document.referrer);
+      location.replace(he + location.search + location.hash);
+      return;
+    }
+  }
+
+  if (!isEn && EN[path] && !israel) {
     // מי שכבר גולש בתוך האתר לא מועבר באמצע
     var inside = document.referrer && document.referrer.split('/')[2].replace(/^www\./, '') === location.host.replace(/^www\./, '');
     if (!bot && !inside && (choice === 'en' || (!choice && !hebrew))) {
@@ -30,7 +44,7 @@
   }, true);
 
   // הודעה קטנה בדפים באנגלית, למי שהועבר אוטומטית או שהמכשיר שלו בעברית
-  if (!isEn || choice || !(hebrew || get('sessionStorage', 'eb-auto'))) return;
+  if (!isEn || choice || !(hebrew || israel || get('sessionStorage', 'eb-auto'))) return;
   document.addEventListener('DOMContentLoaded', function () {
     var link = document.querySelector('#navLinks a[hreflang="he"]');
     if (!link) return;
